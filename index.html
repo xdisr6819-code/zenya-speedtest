@@ -3,90 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090812">
-  <meta name="description" content="ZENYA SPEEDTEST - ทดสอบความเร็วอินเทอร์เน็ต ดาวน์โหลด อัปโหลด Ping และ Jitter">
-  <title>ZENYA SPEEDTEST</title>
+  <meta name="theme-color" content="#080812">
+  <meta name="description" content="ZENYA SPEEDTEST — เครื่องมือทดสอบความเร็วอินเทอร์เน็ต ดาวน์โหลด อัปโหลด Ping และ Jitter">
+  <title>ZENYA SPEEDTEST — Internet Performance</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://speed.cloudflare.com">
   <link rel="preconnect" href="https://ipwho.is">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="ZENYA Speedtest home">
-      <span class="brand-mark">Z</span><span>ZENYA<span class="brand-light"> SPEEDTEST</span></span>
+    <a class="brand" href="./" aria-label="ZENYA SPEEDTEST">
+      <span class="brand-symbol">Z</span>
+      <span class="brand-name">ZENYA <b>SPEEDTEST</b></span>
     </a>
-    <div class="top-status"><span class="status-dot"></span> SYSTEM READY</div>
+    <div class="header-right">
+      <span class="live-indicator"><i></i> SYSTEM OPERATIONAL</span>
+      <a class="github-link" href="https://github.com/xdisr6819-code/zenya-speedtest" target="_blank" rel="noopener">GITHUB ↗</a>
+    </div>
   </header>
 
-  <main class="container">
-    <section class="intro">
-      <p class="eyebrow">INTERNET PERFORMANCE TOOL</p>
-      <h1>Test your <span>connection.</span></h1>
-      <p class="subheading">ตรวจสอบประสิทธิภาพอินเทอร์เน็ตของคุณได้ในคลิกเดียว</p>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> INTERNET PERFORMANCE PLATFORM</div>
+      <h1>Know your <em>real speed.</em></h1>
+      <p>ทดสอบประสิทธิภาพการเชื่อมต่ออินเทอร์เน็ตของคุณ ด้วยการวัดผลจากเครือข่ายจริง</p>
     </section>
 
-    <section class="test-panel" aria-label="Internet speed test">
-      <div class="panel-top"><span>LIVE CONNECTION TEST</span><span id="testState">READY TO TEST</span></div>
-      <div class="speed-area">
-        <div class="speed-ring" id="speedRing">
-          <div class="ring-inner">
-            <span class="speed-label" id="speedLabel">YOUR SPEED</span>
-            <div class="speed-value" id="speedValue">--</div>
-            <span class="speed-unit" id="speedUnit">Mbps</span>
+    <section class="test-card" aria-label="Speed test">
+      <div class="card-bar">
+        <div><span class="bar-dot"></span> LIVE CONNECTION ANALYSIS</div>
+        <span id="testState" class="state-pill">READY</span>
+      </div>
+
+      <div class="main-test">
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 260 260" role="img" aria-label="Speed gauge">
+            <defs>
+              <linearGradient id="gaugeGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c4b5fd"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <circle class="gauge-track" cx="130" cy="130" r="108"/>
+            <circle class="gauge-progress" id="gaugeProgress" cx="130" cy="130" r="108"/>
+          </svg>
+          <div class="gauge-content">
+            <span id="speedLabel" class="gauge-label">YOUR SPEED</span>
+            <strong id="speedValue">—</strong>
+            <span id="speedUnit" class="gauge-unit">Mbps</span>
           </div>
         </div>
-        <p class="test-message" id="testMessage">กดปุ่มด้านล่างเพื่อเริ่มทดสอบ</p>
-        <button class="start-button" id="startButton" type="button">
-          <span class="button-icon">▶</span><span id="buttonText">เริ่มทดสอบ</span>
+        <div class="phase-line">
+          <span class="phase-dot"></span>
+          <span id="phaseText">พร้อมเริ่มทดสอบการเชื่อมต่อ</span>
+        </div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <div class="progress-meta"><span id="progressLabel">WAITING TO START</span><span id="progressPercent">0%</span></div>
+        <button id="startButton" class="start-button" type="button">
+          <span class="play-icon">▶</span><span id="buttonText">เริ่มทดสอบความเร็ว</span>
         </button>
-        <p class="fine-print">การทดสอบใช้เซิร์ฟเวอร์ Cloudflare เป็นปลายทาง</p>
+        <p class="test-footnote">ทดสอบผ่าน Cloudflare Speed Test Infrastructure · ไม่ใช้ค่าจำลอง</p>
       </div>
-      <div class="metrics">
+
+      <div class="metrics-grid">
         <article class="metric">
-          <div class="metric-heading"><span class="metric-icon ping-icon">◉</span><span>PING</span></div>
-          <div class="metric-number"><strong id="pingValue">--</strong><small>ms</small></div>
-          <p>ค่าความหน่วง</p>
+          <div class="metric-top"><span class="metric-icon ping">◉</span><span>PING</span></div>
+          <div class="metric-value"><strong id="pingValue">—</strong><small>ms</small></div>
+          <div class="metric-caption">ค่าความหน่วงเฉลี่ย</div>
+          <div class="metric-extra">MIN <b id="pingMin">—</b> ms</div>
         </article>
         <article class="metric">
-          <div class="metric-heading"><span class="metric-icon down-icon">↓</span><span>DOWNLOAD</span></div>
-          <div class="metric-number"><strong id="downloadValue">--</strong><small>Mbps</small></div>
-          <p>ความเร็วดาวน์โหลด</p>
+          <div class="metric-top"><span class="metric-icon download">↓</span><span>DOWNLOAD</span></div>
+          <div class="metric-value"><strong id="downloadValue">—</strong><small>Mbps</small></div>
+          <div class="metric-caption">ความเร็วดาวน์โหลด</div>
+          <div class="metric-extra">ข้อมูลที่รับ <b id="downloadData">—</b></div>
         </article>
         <article class="metric">
-          <div class="metric-heading"><span class="metric-icon up-icon">↑</span><span>UPLOAD</span></div>
-          <div class="metric-number"><strong id="uploadValue">--</strong><small>Mbps</small></div>
-          <p>ความเร็วอัปโหลด</p>
+          <div class="metric-top"><span class="metric-icon upload">↑</span><span>UPLOAD</span></div>
+          <div class="metric-value"><strong id="uploadValue">—</strong><small>Mbps</small></div>
+          <div class="metric-caption">ความเร็วอัปโหลด</div>
+          <div class="metric-extra">ข้อมูลที่ส่ง <b id="uploadData">—</b></div>
         </article>
         <article class="metric">
-          <div class="metric-heading"><span class="metric-icon jitter-icon">⌁</span><span>JITTER</span></div>
-          <div class="metric-number"><strong id="jitterValue">--</strong><small>ms</small></div>
-          <p>ความผันผวนของ Ping</p>
+          <div class="metric-top"><span class="metric-icon jitter">⌁</span><span>JITTER</span></div>
+          <div class="metric-value"><strong id="jitterValue">—</strong><small>ms</small></div>
+          <div class="metric-caption">ความผันผวนของ Ping</div>
+          <div class="metric-extra">PACKET LOSS <b id="lossValue">—</b></div>
         </article>
       </div>
     </section>
 
-    <section class="details-grid">
+    <section class="lower-grid">
       <article class="info-card">
-        <div class="card-title"><span class="mini-symbol">◎</span><h2>CONNECTION INFO</h2></div>
-        <div class="info-row"><span>Public IP</span><strong id="ipValue">กำลังตรวจสอบ...</strong></div>
-        <div class="info-row"><span>ผู้ให้บริการ / เครือข่าย</span><strong id="ispValue">--</strong></div>
-        <div class="info-row"><span>ประเทศ</span><strong id="countryValue">--</strong></div>
-        <div class="info-row"><span>ประเภทการเชื่อมต่อ</span><strong id="connectionValue">--</strong></div>
+        <div class="section-heading"><div class="heading-icon">◎</div><div><h2>CONNECTION DETAILS</h2><p>ข้อมูลเครือข่ายของคุณ</p></div><span id="connectionBadge" class="small-badge">CHECKING</span></div>
+        <div class="detail-row"><span>Public IP Address</span><strong id="ipValue">กำลังตรวจสอบ...</strong></div>
+        <div class="detail-row"><span>Internet Provider</span><strong id="ispValue">—</strong></div>
+        <div class="detail-row"><span>Location</span><strong id="countryValue">—</strong></div>
+        <div class="detail-row"><span>Connection Type</span><strong id="connectionValue">—</strong></div>
+        <div class="detail-row"><span>Test Server</span><strong>Cloudflare Global Network</strong></div>
       </article>
+
       <article class="info-card history-card">
-        <div class="card-title"><span class="mini-symbol">◷</span><h2>TEST HISTORY</h2><button class="clear-button" id="clearHistory" type="button">ล้างประวัติ</button></div>
-        <div id="historyList" class="history-list"><p class="empty-history">ยังไม่มีประวัติการทดสอบ</p></div>
+        <div class="section-heading"><div class="heading-icon">◷</div><div><h2>TEST HISTORY</h2><p>ผลการทดสอบล่าสุดบนอุปกรณ์นี้</p></div><button id="clearHistory" class="text-button" type="button">ล้างประวัติ</button></div>
+        <div id="historyList" class="history-list"><div class="empty-state">ยังไม่มีประวัติการทดสอบ</div></div>
+        <div class="history-actions"><button id="copyResult" class="secondary-button" type="button" disabled>คัดลอกผลทดสอบ</button><button id="shareResult" class="secondary-button" type="button" disabled>แชร์ผลทดสอบ</button></div>
       </article>
     </section>
 
-    <section class="notice">
-      <span>ⓘ</span><p><strong>หมายเหตุ:</strong> ผลทดสอบเป็นค่าประมาณจากการเชื่อมต่อไปยังเซิร์ฟเวอร์ Cloudflare ความเร็วจริงอาจแตกต่างตามอุปกรณ์ เครือข่าย และระยะห่างจากเซิร์ฟเวอร์</p>
+    <section class="disclaimer">
+      <span>ⓘ</span>
+      <p><b>เกี่ยวกับผลการทดสอบ</b> ความเร็วที่แสดงเป็น Throughput ที่วัดได้จากอุปกรณ์ของคุณไปยังโครงข่าย Cloudflare ในช่วงเวลาทดสอบ ไม่ใช่การรับประกันความเร็วแพ็กเกจอินเทอร์เน็ต ผลลัพธ์อาจเปลี่ยนตามสัญญาณ Wi‑Fi/มือถือ อุปกรณ์ การใช้งานเบื้องหลัง เส้นทางเครือข่าย และภาระของเซิร์ฟเวอร์</p>
     </section>
   </main>
 
   <footer><span>© <span id="year"></span> ZENYA SPEEDTEST</span><span>BUILT FOR A BETTER CONNECTION.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
