@@ -3,8 +3,8 @@
 A static internet speed test website designed for GitHub Pages.
 
 ## Features
-- Download speed test
-- Upload speed test
+- Download speed test (about 5 seconds, 4 parallel connections)
+- Upload speed test (about 5 seconds, 4 parallel connections)
 - Ping and jitter estimate
 - Public IP, ISP and country lookup
 - Connection type (when supported by the browser)
@@ -27,5 +27,5 @@ Your site URL will normally be:
 - Speed measurements use Cloudflare's public speed-test endpoints at `speed.cloudflare.com`.
 - Public IP and ISP information are requested from `ipwho.is`.
 - These third-party services receive requests from the visitor's browser. Their availability, network route, browser restrictions, and distance can affect results.
-- Measurements are estimates, not guaranteed ISP line speeds. For better consistency, close downloads and other bandwidth-heavy apps before testing.
+- The speed phases run for about 5 seconds each using four parallel connections, so a full test usually takes around 12–18 seconds depending on latency and server response. Measurements are estimates, not guaranteed ISP line speeds. For better consistency, close downloads and other bandwidth-heavy apps before testing.
 - Test history is stored only in the visitor's browser and is not synced across devices.
