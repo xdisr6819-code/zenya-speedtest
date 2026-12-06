@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="ZENYA SPEEDTEST - ทดสอบความเร็วอินเทอร์เน็ต ดาวน์โหลด อัปโหลด Ping และ Jitter">
+  <title>ZENYA SPEEDTEST</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://speed.cloudflare.com">
+  <link rel="preconnect" href="https://ipwho.is">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ZENYA Speedtest home">
+      <span class="brand-mark">Z</span><span>ZENYA<span class="brand-light"> SPEEDTEST</span></span>
+    </a>
+    <div class="top-status"><span class="status-dot"></span> SYSTEM READY</div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">INTERNET PERFORMANCE TOOL</p>
+      <h1>Test your <span>connection.</span></h1>
+      <p class="subheading">ตรวจสอบประสิทธิภาพอินเทอร์เน็ตของคุณได้ในคลิกเดียว</p>
+    </section>
+
+    <section class="test-panel" aria-label="Internet speed test">
+      <div class="panel-top"><span>LIVE CONNECTION TEST</span><span id="testState">READY TO TEST</span></div>
+      <div class="speed-area">
+        <div class="speed-ring" id="speedRing">
+          <div class="ring-inner">
+            <span class="speed-label" id="speedLabel">YOUR SPEED</span>
+            <div class="speed-value" id="speedValue">--</div>
+            <span class="speed-unit" id="speedUnit">Mbps</span>
+          </div>
+        </div>
+        <p class="test-message" id="testMessage">กดปุ่มด้านล่างเพื่อเริ่มทดสอบ</p>
+        <button class="start-button" id="startButton" type="button">
+          <span class="button-icon">▶</span><span id="buttonText">เริ่มทดสอบ</span>
+        </button>
+        <p class="fine-print">การทดสอบใช้เซิร์ฟเวอร์ Cloudflare เป็นปลายทาง</p>
+      </div>
+      <div class="metrics">
+        <article class="metric">
+          <div class="metric-heading"><span class="metric-icon ping-icon">◉</span><span>PING</span></div>
+          <div class="metric-number"><strong id="pingValue">--</strong><small>ms</small></div>
+          <p>ค่าความหน่วง</p>
+        </article>
+        <article class="metric">
+          <div class="metric-heading"><span class="metric-icon down-icon">↓</span><span>DOWNLOAD</span></div>
+          <div class="metric-number"><strong id="downloadValue">--</strong><small>Mbps</small></div>
+          <p>ความเร็วดาวน์โหลด</p>
+        </article>
+        <article class="metric">
+          <div class="metric-heading"><span class="metric-icon up-icon">↑</span><span>UPLOAD</span></div>
+          <div class="metric-number"><strong id="uploadValue">--</strong><small>Mbps</small></div>
+          <p>ความเร็วอัปโหลด</p>
+        </article>
+        <article class="metric">
+          <div class="metric-heading"><span class="metric-icon jitter-icon">⌁</span><span>JITTER</span></div>
+          <div class="metric-number"><strong id="jitterValue">--</strong><small>ms</small></div>
+          <p>ความผันผวนของ Ping</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <article class="info-card">
+        <div class="card-title"><span class="mini-symbol">◎</span><h2>CONNECTION INFO</h2></div>
+        <div class="info-row"><span>Public IP</span><strong id="ipValue">กำลังตรวจสอบ...</strong></div>
+        <div class="info-row"><span>ผู้ให้บริการ / เครือข่าย</span><strong id="ispValue">--</strong></div>
+        <div class="info-row"><span>ประเทศ</span><strong id="countryValue">--</strong></div>
+        <div class="info-row"><span>ประเภทการเชื่อมต่อ</span><strong id="connectionValue">--</strong></div>
+      </article>
+      <article class="info-card history-card">
+        <div class="card-title"><span class="mini-symbol">◷</span><h2>TEST HISTORY</h2><button class="clear-button" id="clearHistory" type="button">ล้างประวัติ</button></div>
+        <div id="historyList" class="history-list"><p class="empty-history">ยังไม่มีประวัติการทดสอบ</p></div>
+      </article>
+    </section>
+
+    <section class="notice">
+      <span>ⓘ</span><p><strong>หมายเหตุ:</strong> ผลทดสอบเป็นค่าประมาณจากการเชื่อมต่อไปยังเซิร์ฟเวอร์ Cloudflare ความเร็วจริงอาจแตกต่างตามอุปกรณ์ เครือข่าย และระยะห่างจากเซิร์ฟเวอร์</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> ZENYA SPEEDTEST</span><span>BUILT FOR A BETTER CONNECTION.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
