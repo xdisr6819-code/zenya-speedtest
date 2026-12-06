@@ -59,9 +59,8 @@
       if (!response.ok) throw new Error("Ping request failed");
       await response.arrayBuffer();
       return { ms: performance.now() - start, ok: true };
-    } catch (error) {
-      if (error.name === "AbortError") return { ms: null, ok: false };
-      throw error;
+    } catch (_) {
+      return { ms: null, ok: false };
     } finally { clearTimeout(timer); }
   }
 
@@ -80,11 +79,12 @@
     return { avg, min, jitter, loss: (samples.length-good.length)/samples.length*100 };
   }
 
-  async function timedDownload(duration) {
+  async function timedDownload(duration, onProgress = () => {}) {
     const start = performance.now();
     const endAt = start + duration;
     let bytes = 0;
     let firstError = null;
+    const progressTimer = setInterval(() => onProgress(Math.min(100, (performance.now() - start) / duration * 100)), 200);
     async function worker() {
       while (performance.now() < endAt) {
         const controller = new AbortController();
@@ -105,7 +105,8 @@
         } finally { clearTimeout(timeout); }
       }
     }
-    await Promise.all(Array.from({length: WORKERS}, worker));
+    try { await Promise.all(Array.from({length: WORKERS}, worker)); }
+    finally { clearInterval(progressTimer); onProgress(100); }
     const elapsed = (performance.now()-start)/1000;
     if (!bytes) throw firstError || new Error("ไม่สามารถรับข้อมูลจากเซิร์ฟเวอร์ทดสอบได้");
     return { speed: mbps(bytes)/elapsed, bytes, elapsed };
@@ -121,17 +122,20 @@
     return data;
   }
 
-  async function timedUpload(duration) {
+  async function timedUpload(duration, onProgress = () => {}) {
     const start = performance.now();
     const endAt = start + duration;
     let bytes = 0;
     let firstError = null;
+    const progressTimer = setInterval(() => onProgress(Math.min(100, (performance.now() - start) / duration * 100)), 200);
     async function worker() {
       while (performance.now() < endAt) {
         const payload = randomPayload(2_000_000);
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
         try {
           const response = await fetch(`${ENDPOINT}/__up?cacheBust=${Date.now()}-${Math.random()}`, {
-            method: "POST", body: payload, cache: "no-store"
+            method: "POST", body: payload, cache: "no-store", signal: controller.signal
           });
           if (!response.ok) throw new Error("Upload endpoint unavailable");
           await response.arrayBuffer();
@@ -139,10 +143,11 @@
         } catch (e) {
           if (!firstError) firstError = e;
           if (performance.now() < endAt) await new Promise(r => setTimeout(r, 150));
-        }
+        } finally { clearTimeout(timeout); }
       }
     }
-    await Promise.all(Array.from({length: WORKERS}, worker));
+    try { await Promise.all(Array.from({length: WORKERS}, worker)); }
+    finally { clearInterval(progressTimer); onProgress(100); }
     const elapsed = (performance.now()-start)/1000;
     if (!bytes) throw firstError || new Error("ไม่สามารถส่งข้อมูลไปยังเซิร์ฟเวอร์ทดสอบได้");
     return { speed: mbps(bytes)/elapsed, bytes, elapsed };
@@ -261,6 +266,8 @@
     set("buttonText","กำลังทดสอบ...");
     $("phaseText").previousElementSibling.classList.add("active");
     resetMetrics();
+    set("testState", "RUNNING");
+    $("testState").className = "state-pill busy";
 
     try {
       const ping = await testPing();
@@ -271,14 +278,24 @@
 
       phase("กำลังทดสอบความเร็วดาวน์โหลด · 10 วินาที", "DOWNLOAD", 18, "DOWNLOAD THROUGHPUT");
       set("speedLabel","DOWNLOAD");
-      const download = await timedDownload(DOWNLOAD_MS);
+      const download = await timedDownload(DOWNLOAD_MS, p => {
+        const overall = 18 + p * 0.42;
+        set("progressLabel", "DOWNLOAD THROUGHPUT");
+        set("progressPercent", `${Math.round(overall)}%`);
+        $("progressFill").style.width = `${overall}%`;
+      });
       set("downloadValue",fmt(download.speed,2));
       set("downloadData",sizeText(download.bytes));
       gauge(download.speed,"DOWNLOAD");
 
       phase("กำลังทดสอบความเร็วอัปโหลด · 10 วินาที", "UPLOAD", 61, "UPLOAD THROUGHPUT");
       set("speedLabel","UPLOAD");
-      const upload = await timedUpload(UPLOAD_MS);
+      const upload = await timedUpload(UPLOAD_MS, p => {
+        const overall = 61 + p * 0.38;
+        set("progressLabel", "UPLOAD THROUGHPUT");
+        set("progressPercent", `${Math.round(overall)}%`);
+        $("progressFill").style.width = `${overall}%`;
+      });
       set("uploadValue",fmt(upload.speed,2));
       set("uploadData",sizeText(upload.bytes));
       gauge(upload.speed,"UPLOAD");

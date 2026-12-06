@@ -1,37 +1,46 @@
 # ZENYA SPEEDTEST
 
-A GitHub Pages-hosted internet performance test frontend.
+A responsive internet performance test frontend hosted entirely on GitHub Pages.
 
-## Deploy
+## Deploy on GitHub Pages
+
 1. Upload the contents of this folder to the root of the public repository.
 2. Open **Settings → Pages**.
-3. Set **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Save and wait for the GitHub Pages deployment.
+3. Choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
+4. Save and wait for the deployment to finish.
 
-Existing project URL remains:
+The existing project URL remains:
+
 `https://xdisr6819-code.github.io/zenya-speedtest/`
 
-## What it measures
-- HTTP round-trip latency (10 sequential probes), average and minimum
-- Jitter estimate (mean absolute difference between successful consecutive probes)
-- Download throughput (10-second timed test, 4 parallel streams)
-- Upload throughput (10-second timed test, 4 parallel requests)
-- Approximate failed-probe percentage (not ICMP packet loss)
-- Public IP / ISP / location lookup
-- Local browser history, copy and share result
+## Measurements
 
-## Infrastructure and limitations
-- The frontend is hosted entirely on GitHub Pages. No project-owned backend or VPS is required.
-- Throughput tests use Cloudflare's public speed-test endpoints at `speed.cloudflare.com`.
-- IP and ISP lookup uses `ipwho.is`.
-- Browser requests go directly to these third-party providers. Their availability, CORS policy, rate limits, routing, distance, and capacity affect test results.
-- This measures throughput to Cloudflare, not a guaranteed maximum of the user's ISP plan. Multiple concurrent requests improve link utilization but cannot guarantee line-rate results.
-- The latency metric is HTTP request round-trip time, not ICMP ping. The displayed failed-probe percentage is HTTP probe failure rate, not network-layer packet loss.
-- History is stored locally in the visitor's browser and is not synced across devices.
-- External providers receive the relevant requests and may process visitor IP/network information under their own policies.
+- HTTP latency: 10 sequential requests to Cloudflare, reporting average and minimum successful response time
+- Jitter estimate: mean absolute difference between adjacent successful latency samples
+- Download throughput: 10-second timed test using 4 parallel streams
+- Upload throughput: 10-second timed test using 4 parallel requests
+- Failed probe rate: percentage of failed HTTP latency probes; this is not ICMP packet loss
+- Public IP, ISP and approximate location lookup
+- Local test history, copy result and native share support where available
 
-## Project files
-- `index.html` — semantic page structure
+A complete run normally takes around 22–30 seconds, depending on latency and browser/network scheduling. The progress indicator follows the test phases; a completed test is required before final values are shown.
+
+## Providers and limitations
+
+- The site is static and hosted by GitHub Pages. It does not require a VPS or project-owned backend.
+- Speed measurements use Cloudflare's public endpoints at `https://speed.cloudflare.com`.
+- IP/ISP/location lookup uses `https://ipwho.is`.
+- Results represent throughput and HTTP latency from the visitor's device to these providers. They are not a guarantee of the ISP plan's maximum speed.
+- Results vary with Wi-Fi/mobile signal, device performance, background traffic, routing, provider capacity and browser limits.
+- Multiple parallel streams help use available bandwidth, but cannot guarantee line-rate results.
+- HTTP latency is not ICMP ping. The failed-probe rate is not network-layer packet loss.
+- History is stored in the current browser using local storage and is not synced across devices.
+- External providers receive requests from the visitor's device and may process its IP/network information under their own privacy policies.
+
+## Files
+
+- `index.html` — page structure and asset references
 - `style.css` — responsive dark-purple interface
-- `script.js` — real measurement flow and history
-- `assets/` — SVG identity assets
+- `script.js` — test execution, metrics, connection lookup and history
+- `assets/favicon.svg` — browser tab icon
+- `assets/logo.svg` — site logo
